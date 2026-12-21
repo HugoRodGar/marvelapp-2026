@@ -87,9 +87,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun renderLoading(isLoading: Boolean) {
-
-    }
+    private fun renderLoading(isLoading: Boolean) { }
     private fun renderError(errorApp: ErrorApp?) {
         errorApp?.let {
             when(it){
