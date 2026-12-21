@@ -1,22 +1,18 @@
 package edu.iesam.marvelapp.features.superheroes.data
 
+import edu.iesam.marvelapp.core.domain.ErrorApp
 import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
-import edu.iesam.marvelapp.features.superheroes.data.remote.mock.SuperHeroMockRemoteDataSource
+import edu.iesam.marvelapp.features.superheroes.data.remote.SuperHeroApiRemoteDataSource
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHeroRepository
 
 class SuperHeroDataRepository(
     private val xmlLocalDataSource: SuperHeroXmlLocalDataSource,
-    private val mockRemoteDataSource: SuperHeroMockRemoteDataSource
+    private val apiRemoteDataSource: SuperHeroApiRemoteDataSource
 ) : SuperHeroRepository{
 
-    override fun getAll(): List<SuperHero> {
-        return xmlLocalDataSource.findAll()
-    }
-
-    override fun update(superHero: SuperHero) {
-        xmlLocalDataSource.save(mockRemoteDataSource.obtainAll())
-        xmlLocalDataSource.update(superHero)
+    override suspend fun getAll(): Result<List<SuperHero>> {
+        return apiRemoteDataSource.getSuperHeroes()
     }
 
 }
